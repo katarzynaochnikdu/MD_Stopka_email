@@ -1587,10 +1587,15 @@ ${linkedin ? `<a href="${linkedin}" title="${linkedin}" style="text-decoration:n
       try {
         await navigator.clipboard.writeText(html);
         copyBtn.textContent = "Skopiowano!";
-        setTimeout(() => { copyBtn.textContent = "Kopiuj HTML do schowka"; }, 2000);
-      } catch (error) {
-        alert("Nie udało się skopiować kodu. Skopiuj ręcznie z pola tekstowego.");
+      } catch {
+        // Fallback dla iframe (Zoho CRM)
+        outputEl.style.display = "block";
+        outputEl.select();
+        document.execCommand("copy");
+        outputEl.style.display = "none";
+        copyBtn.textContent = "Skopiowano!";
       }
+      setTimeout(() => { copyBtn.textContent = "Kopiuj HTML do schowka"; }, 2000);
     });
 
     // Sekcje: na starcie otwarty tylko Krok 1; dalej użytkownik sam otwiera/zamyka (bez auto-zamykania innych)
